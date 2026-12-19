@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мои сборки ПК — 100К / 150К / 200К (Реальные цены DNS и Авито)</title>
+<style>
+:root { --bg: #080b14; --card: #111629; --card2: #171f3a; --cyan: #00f0ff; --orange: #fc8507; --purple: #8b5cf6; --green: #00e676; --text: #f3f6ff; --muted: #94a3b8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+header { text-align: center; padding: 45px 20px 30px; background: radial-gradient(circle at top, #1b224a, var(--bg) 75%); border-bottom: 1px solid #232d52; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); background: linear-gradient(90deg, #fff, var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+header p { color: var(--muted); max-width: 660px; margin: 0 auto 22px; }
+.tabs { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.tab-btn { background: var(--card); color: var(--text); border: 1px solid #28345e; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s; }
+.tab-btn:hover, .tab-btn.active { background: var(--cyan); color: var(--bg); border-color: var(--cyan); }
+main { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+.summary { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; background: var(--card); border: 1px solid #263159; border-radius: 14px; padding: 20px; margin-bottom: 22px; }
+.summary h2 { color: var(--cyan); font-size: 1.5rem; }
+.price-tag { font-size: 1.8rem; font-weight: 900; color: var(--green); }
+.parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.part { background: var(--card); border: 1px solid #212b4f; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+.part:hover { background: var(--card2); border-color: #3b4d8a; }
+.part-type { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--cyan); font-weight: 700; margin-bottom: 4px; }
+.part-name { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.part-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.part-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid #1e2747; padding-top: 10px; }
+.part-price { font-weight: 800; color: var(--green); font-size: 15px; }
+.shop-btn { text-decoration: none; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 6px; color: #fff; transition: 0.2s; display: inline-block; }
+.dns { background: var(--orange); }
+.avito { background: var(--purple); }
+.shop-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+.fps-box { background: var(--card); border-left: 4px solid var(--cyan); border-radius: 12px; padding: 20px; }
+.fps-row { margin-bottom: 12px; }
+.fps-label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; font-weight: 600; }
+.bar-bg { background: #1e2645; height: 10px; border-radius: 6px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--cyan)); border-radius: 6px; }
+.copy-btn { background: #263159; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+.copy-btn:hover { background: #34437a; }
+footer { text-align: center; padding: 22px; color: var(--muted); font-size: 13px; border-top: 1px solid #1e2645; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Подборка сборок ПК • 2026</h1>
+  <p>Проверенные на совместимость конфигурации с реальными ценами DNS и Авито.</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="setBuild(0)">Сборка ~100 000 ₽</button>
+    <button class="tab-btn" onclick="setBuild(1)">Сборка ~150 000 ₽</button>
+    <button class="tab-btn" onclick="setBuild(2)">Сборка ~200 000 ₽</button>
+  </div>
+</header>
+
+<main>
+  <div class="summary">
+    <div>
+      <h2 id="b-title"></h2>
+      <p id="b-sub" style="color: var(--muted);"></p>
+    </div>
+    <div style="text-align: right;">
+      <div class="price-tag" id="b-total"></div>
+      <button class="copy-btn" id="copy-btn" onclick="copyList()">📋 Скопировать сборку</button>
+    </div>
+  </div>
+
+  <div class="parts-grid" id="parts"></div>
+
+  <div class="fps-box">
+    <h3 style="margin-bottom: 12px;">Ожидаемый FPS в играх</h3>
+    <div id="fps-list"></div>
+  </div>
+</main>
+
+<footer>Все комплектующие проверены на совместимость • Сделано локально</footer>
+
+<script>
+const builds = [
+  {
+    title: "Сборка до 100 000 ₽ (AM4 + 32 ГБ DDR4)",
+    sub: "Сбалансированная база для Full HD с полноценными 32 ГБ оперативной памяти",
+    total: "104 198 ₽",
+    parts: [
+      { type: "Процессор", name: "AMD Ryzen 5 5600 OEM", desc: "6 ядер / 12 потоков, AM4, 65 Вт", price: "10 899 ₽", shop: "dns", slug: "6d7a8c58afebed20/processor-amd-ryzen-5-5600-oem" },
+      { type: "Материнская плата", name: "GIGABYTE B550M K", desc: "AM4, чипсет B550, 4 слота DDR4, 2 слота M.2", price: "7 800 ₽", shop: "dns", slug: "7954bcf9b65fed20/materinskaa-plata-gigabyte-b550m-k" },
+      { type: "Оперативная память", name: "Patriot Viper Steel DDR4 32 ГБ (2x16 ГБ)", desc: "3200 МГц, CL16, двухканальный комплект", price: "27 500 ₽", shop: "dns", slug: "efa2584546fc1b80/operativnaa-pamat-ddr4-udimm-patriot-viper-steel-pvs432g320c6k-32-gb" },
+      { type: "Видеокарта", name: "NVIDIA GeForce RTX 4060 8 ГБ", desc: "Искать на Авито при сборке (с проверкой в тестах)", price: "35 000 ₽", shop: "avito", query: "RTX 4060" },
+      { type: "Блок питания", name: "MSI MAG A650BN (650W)", desc: "80+ Bronze, DC-DC преобразователи, чёрный", price: "4 700 ₽", shop: "dns", slug: "c394ca6eee812ff2/blok-pitania-msi-mag-a650bn-306-7zp2b19-ce0-cernyj" },
+      { type: "Охлаждение", name: "ID-COOLING SE-224-XTS", desc: "Башня на 4 теплотрубки, до 220 Вт TDP", price: "1 800 ₽", shop: "dns", slug: "e2949b243404ed20/kuler-dla-processora-id-cooling-se-224-xts-se-224-xts-cernyj" },
+      { type: "SSD накопитель", name: "ARDOR GAMING Simple 1 ТБ M.2 NVMe", desc: "Быстрый M.2 накопитель без проводов", price: "11 999 ₽", shop: "dns", slug: "9a52264886b0cb2f/1000-gb-m2-nvme-nakopitel-ardor-gaming-simple-si1024tks" },
+      { type: "Корпус", name: "ARDOR GAMING Crystal CM2 чёрный", desc: "Micro-ATX аквариум с закалённым стеклом", price: "4 500 ₽", shop: "dns", slug: "8daea7252addd5f4/korpus-ardor-gaming-crystal-cm2-cernyj" }
+    ],
+    fps: [
+      { game: "Counter-Strike 2 (Full HD, киберспорт)", val: 310, max: 500 },
+      { game: "Cyberpunk 2077 (Full HD High + DLSS)", val: 95, max: 200 },
+      { game: "Apex Legends / Warzone (Full HD)", val: 145, max: 250 }
+    ]
+  },
+  {
+    title: "Сборка до 150 000 ₽ (AM5 + Zen 5)",
+    sub: "Свежая платформа AM5 с Ryzen 5 9600X, 32 ГБ DDR5 и RTX 3070 Ti",
+    total: "149 398 ₽",
+    parts: [
+      { type: "Процессор", name: "AMD Ryzen 5 9600X OEM", desc: "6 ядер / 12 потоков, архитектура Zen 5 до 5.4 ГГц", price: "17 999 ₽", shop: "dns", slug: "89737ee324a6d9cb/processor-amd-ryzen-5-9600x-oem" },
+      { type: "Материнская плата", name: "ASUS PRIME A620M-A-CSM", desc: "Сокет AM5, 4 слота DDR5, поддержка EXPO", price: "9 500 ₽", shop: "dns", slug: "cb3ef6e6cedeed20/materinskaa-plata-asus-prime-a620m-a-csm" },
+      { type: "Оперативная память", name: "ADATA XPG Lancer Blade DDR5 32 ГБ (2x16 ГБ)", desc: "5600 МГц, низкопрофильные радиаторы", price: "52 000 ₽", shop: "dns", slug: "66c8c7c94231ed20/operativnaa-pamat-ddr5-udimm-adata-xpg-lancer-blade-ax5u5600c4616g-dtlabbk-32-gb" },
+      { type: "Видеокарта", name: "NVIDIA GeForce RTX 3070 Ti 8 ГБ", desc: "Искать на Авито при сборке (версию с 2x 8-pin питанием)", price: "45 000 ₽", shop: "avito", query: "RTX 3070 Ti" },
+      { type: "Блок питания", name: "MSI MAG A650BN (650W)", desc: "80+ Bronze, DC-DC, два кабеля PCIe 8-pin", price: "4 700 ₽", shop: "dns", slug: "c394ca6eee812ff2/blok-pitania-msi-mag-a650bn-306-7zp2b19-ce0-cernyj" },
+      { type: "Охлаждение", name: "DEEPCOOL AG620 BK ARGB V2", desc: "Двухсекционная башня (6 трубок, высота 157 мм)", price: "3 700 ₽", shop: "dns", slug: "fee5d61dd9f1d9cb/kuler-dla-processora-deepcool-ag620-bk-argb-v2-r-ag620-bkammn-gjd-cernyj" },
+      { type: "SSD накопитель", name: "ARDOR GAMING Simple 1 ТБ M.2 NVMe", desc: "Форм-фактор M.2 PCIe NVMe", price: "11 999 ₽", shop: "dns", slug: "9a52264886b0cb2f/1000-gb-m2-nvme-nakopitel-ardor-gaming-simple-si1024tks" },
+      { type: "Корпус", name: "ARDOR GAMING Crystal CM2 чёрный", desc: "Вмещает кулеры до 165 мм — AG620 встаёт с запасом", price: "4 500 ₽", shop: "dns", slug: "8daea7252addd5f4/korpus-ardor-gaming-crystal-cm2-cernyj" }
+    ],
+    fps: [
+      { game: "Counter-Strike 2 (Full HD / 2K, киберспорт)", val: 410, max: 500 },
+      { game: "Cyberpunk 2077 (2K High + DLSS)", val: 110, max: 200 },
+      { game: "Warzone / Apex Legends (2K)", val: 165, max: 250 }
+    ]
+  },
+  {
+    title: "Сборка ~200 000 ₽ (8 ядер + RTX 5060 Ti 16 ГБ)",
+    sub: "Мощный 8-ядерный Ryzen 7 7700, СЖО 360 мм, Wi-Fi и видеокарта на 16 ГБ",
+    total: "204 498 ₽",
+    parts: [
+      { type: "Процессор", name: "AMD Ryzen 7 7700 OEM", desc: "8 ядер / 16 потоков, AM5, до 5.3 ГГц, 65 Вт", price: "18 199 ₽", shop: "dns", slug: "de177556e959ed20/processor-amd-ryzen-7-7700-oem" },
+      { type: "Материнская плата", name: "GIGABYTE B650M GAMING PLUS WIFI", desc: "Чипсет B650, радиаторы VRM, встроенный Wi-Fi и BT", price: "13 000 ₽", shop: "dns", slug: "6c0e9af33ef8d0a4/materinskaa-plata-gigabyte-b650m-gaming-plus-wifi" },
+      { type: "Оперативная память", name: "ADATA XPG Lancer Blade DDR5 32 ГБ (2x16 ГБ)", desc: "5600 МГц, 2 модуля по 16 ГБ", price: "52 000 ₽", shop: "dns", slug: "66c8c7c94231ed20/operativnaa-pamat-ddr5-udimm-adata-xpg-lancer-blade-ax5u5600c4616g-dtlabbk-32-gb" },
+      { type: "Видеокарта", name: "NVIDIA GeForce RTX 5060 Ti 16 ГБ", desc: "Искать на Авито при сборке (16 ГБ видеопамяти, DLSS 4)", price: "90 000 ₽", shop: "avito", query: "RTX 5060 Ti 16" },
+      { type: "Блок питания", name: "DEEPCOOL PL750D (750W ATX 3.1)", desc: "Прямой кабель 12V-2x6 (PCIe 5.1) без переходников", price: "6 300 ₽", shop: "dns", slug: "c92789e28131d582/blok-pitania-deepcool-pl750d-r-pl750d-fc0b-wdeu-v2-cernyj" },
+      { type: "Охлаждение", name: "СЖО DEEPCOOL LP360 чёрная", desc: "Трёхсекционная водянка 360 мм для тихой работы", price: "6 100 ₽", shop: "dns", slug: "c58119808f56d582/sistema-ohlazdenia-deepcool-lp360-cernaa" },
+      { type: "SSD накопитель", name: "ARDOR GAMING Simple 1 ТБ M.2 NVMe", desc: "Установка в основной слот M.2 под радиатор платы", price: "11 999 ₽", shop: "dns", slug: "9a52264886b0cb2f/1000-gb-m2-nvme-nakopitel-ardor-gaming-simple-si1024tks" },
+      { type: "Корпус", name: "Cougar FV150 RGB чёрный", desc: "4x 120 мм RGB вентилятора в комплекте, поддержка СЖО 360 мм", price: "6 900 ₽", shop: "dns", slug: "f45d1ae8046bd9cb/korpus-cougar-fv150-rgb-fv150-rgb-black-cernyj" }
+    ],
+    fps: [
+      { game: "Counter-Strike 2 (2K, киберспорт)", val: 450, max: 500 },
+      { game: "Cyberpunk 2077 (2K Ultra + RT + DLSS 4)", val: 135, max: 200 },
+      { game: "Новинки AAA / Локальный ИИ (2K Ultra)", val: 145, max: 200 }
+    ]
+  }
+];
+
+let currentIdx = 0;
+
+function makeUrl(p) {
+  if (p.shop === "dns") {
+    return ["https://dns-shop.ru", "product", p.slug, ""].join("/");
+  }
+  return ["https://avito.ru", "all?q=" + encodeURIComponent(p.query)].join("/");
+}
+
+function setBuild(idx) {
+  currentIdx = idx;
+  document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+  const b = builds[idx];
+  document.getElementById("b-title").textContent = b.title;
+  document.getElementById("b-sub").textContent = b.sub;
+  document.getElementById("b-total").textContent = b.total;
+
+  const partsEl = document.getElementById("parts");
+  partsEl.innerHTML = "";
+  b.parts.forEach(p => {
+    const url = makeUrl(p);
+    const isAvito = p.shop === "avito";
+    const btnClass = isAvito ? "shop-btn avito" : "shop-btn dns";
+    const btnText = isAvito ? "Искать на Авито" : "Открыть в DNS";
+    const card = document.createElement("div");
+    card.className = "part";
+    card.innerHTML =
+      '<div>' +
+        '<div class="part-type">' + p.type + '</div>' +
+        '<div class="part-name">' + p.name + '</div>' +
+        '<div class="part-desc">' + p.desc + '</div>' +
+      '</div>' +
+      '<div class="part-bottom">' +
+        '<div class="part-price">' + p.price + '</div>' +
+        '<a class="' + btnClass + '" href="' + url + '" target="_blank">' + btnText + '</a>' +
+      '</div>';
+    partsEl.appendChild(card);
+  });
+
+  const fpsEl = document.getElementById("fps-list");
+  fpsEl.innerHTML = "";
+  b.fps.forEach(f => {
+    const pct = Math.min(100, Math.round((f.val / f.max) * 100));
+    const row = document.createElement("div");
+    row.className = "fps-row";
+    row.innerHTML =
+      '<div class="fps-label"><span>' + f.game + '</span><span>~ ' + f.val + ' FPS</span></div>' +
+      '<div class="bar-bg"><div class="bar-fill" style="width:' + pct + '%"></div></div>';
+    fpsEl.appendChild(row);
+  });
+}
+
+function copyList() {
+  const b = builds[currentIdx];
+  const text = b.title + " — Итого: " + b.total + "\n" + b.parts.map(p => "- " + p.type + ": " + p.name + " (" + p.price + ")").join("\n");
+  navigator.clipboard.writeText(text);
+  const btn = document.getElementById("copy-btn");
+  btn.textContent = "✅ Сборка скопирована!";
+  setTimeout(() => { btn.textContent = "📋 Скопировать сборку"; }, 2000);
+}
+
+setBuild(0);
+</script>
+</body>
+</html>
+
